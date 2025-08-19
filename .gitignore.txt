@@ -1,0 +1,23 @@
+# OS / Editor
+.idea/
+.vscode/
+*.iml
+
+# Build
+target/
+out/
+
+# Logs
+*.log
+
+# DB/Data volumes
+volume-data/
+*.sock
+*.pid
+*.cnf
+*.err
+*.db
+
+# Maven/Gradle wrappers cache
+.mvn/
+

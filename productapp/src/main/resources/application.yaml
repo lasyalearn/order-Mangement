@@ -1,0 +1,74 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: productapp
+  data:
+    mongodb:
+      host: localhost
+      port: 27018
+      database: project
+      repositories:
+        enabled: true
+
+
+server:
+  servlet:
+    context-path: "/OMS"
+  port: 8080
+
+
+logging:
+  level:
+    org:
+    springframework:
+      data:
+        mongodb:
+          driver: ERROR
+          repository:
+            query: debug
+          core:
+            repository:
+              query: debug
+
+
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      inventory:
+        registerHealthIndicator: true
+        event-consumer-buffer-size: 10
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        minimum-number-of-calls: 5
+
+  timelimiter:
+    instances:
+      inventory:
+        timeout-duration: 3s
+
+  retry:
+    instances:
+      inventory:
+        max-attempts: 3
+        wait-duration: 5s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: always
+

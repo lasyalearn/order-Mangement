@@ -1,0 +1,27 @@
+package com.gatewayapp.config;
+
+import org.springframework.cloud.gateway.route.RouteLocator;
+import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class Routes {
+
+    @Bean
+    public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
+        return builder.routes()
+                .route("product_service_swagger", r -> r.path("/aggregate/product-service/v3/api-docs")
+                        .filters(f -> f.rewritePath("/aggregate/product-service/v3/api-docs", "/v3/api-docs"))
+                        .uri("http://localhost:8080"))
+
+                .route("order_service_swagger", r -> r.path("/aggregate/order-service/v3/api-docs")
+                        .filters(f -> f.rewritePath("/aggregate/order-service/v3/api-docs", "/v3/api-docs"))
+                        .uri("http://localhost:8070"))
+
+                .route("inventory_service_swagger", r -> r.path("/aggregate/inventory-service/v3/api-docs")
+                        .filters(f -> f.rewritePath("/aggregate/inventory-service/v3/api-docs", "/v3/api-docs"))
+                        .uri("http://localhost:8090"))
+                .build();
+    }
+}
